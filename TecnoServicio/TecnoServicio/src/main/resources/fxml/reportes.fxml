@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tecnoservicio.controller.ReporteController" spacing="15">
+ <Label text="Reportes" styleClass="page-title"/><Label text="Información consolidada para la gerencia." styleClass="muted"/>
+ <VBox styleClass="panel" spacing="14">
+  <Label text="Reporte general de órdenes de mantenimiento" styleClass="section-title"/>
+  <Label text="Órdenes agrupadas por técnico, fechas, estados, costos estimados y definitivos. Incluye el resumen de carga de trabajo y los totales generales." wrapText="true"/>
+  <HBox spacing="10"><Button text="Generar y visualizar" styleClass="primary" onAction="#visualizar"/><Button text="Exportar PDF" onAction="#exportar"/></HBox>
+  <Label fx:id="status" text="Los datos se consultan al generar el reporte." styleClass="muted" wrapText="true"/>
+ </VBox>
+</VBox>

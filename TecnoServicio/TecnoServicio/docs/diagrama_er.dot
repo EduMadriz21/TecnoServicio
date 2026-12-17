@@ -1,0 +1,11 @@
+digraph ER {
+ graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.6, ranksep=0.55, label="TecnoServicio | Modelo entidad-relación", labelloc=t, fontname="DejaVu Sans", fontsize=18];
+ node [shape=record, style=filled, fillcolor="#edf3f9", color="#315a7d", fontname="DejaVu Sans", fontsize=11];
+ edge [color="#315a7d", fontname="DejaVu Sans", fontsize=11, dir=both, arrowhead=crow, arrowtail=tee];
+ equipos [label="{EQUIPOS|PK id_equipo : BIGINT\lUQ codigo_inventario : VARCHAR(25)\ldescripcion : VARCHAR(120)\lmarca : VARCHAR(60)\lmodelo : VARCHAR(80)\lubicacion : VARCHAR(100)\l}"];
+ tecnicos [label="{TECNICOS|PK id_tecnico : BIGINT\lUQ codigo_tecnico : VARCHAR(25)\lnombre : VARCHAR(100)\lespecialidad : VARCHAR(100)\ltelefono : VARCHAR(25)\l}"];
+ ordenes [label="{ORDENES_MANTENIMIENTO|PK id_orden : BIGINT\lUQ numero_orden : VARCHAR(25)\lFK id_equipo : BIGINT\lFK id_tecnico : BIGINT\lfecha_solicitud : DATE\ltipo_mantenimiento : VARCHAR(15)\ldescripcion_problema : VARCHAR(500)\lestado : VARCHAR(15)\lcosto_estimado : NUMERIC(12,2)\lfecha_finalizacion : DATE (opcional)\lcosto_definitivo : NUMERIC(12,2) (opcional)\l}"];
+ {rank=same; equipos; tecnicos;}
+ equipos -> ordenes [taillabel="1", headlabel="0..N", labeldistance=2];
+ tecnicos -> ordenes [taillabel="1", headlabel="0..N", labeldistance=2];
+}

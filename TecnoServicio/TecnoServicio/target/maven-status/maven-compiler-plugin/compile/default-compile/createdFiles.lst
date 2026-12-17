@@ -1,0 +1,16 @@
+com\tecnoservicio\config\HibernateUtil.class
+com\tecnoservicio\TecnoServicioApp.class
+com\tecnoservicio\controller\ReporteController.class
+com\tecnoservicio\model\Equipo.class
+com\tecnoservicio\model\Tecnico.class
+com\tecnoservicio\controller\EquipoController.class
+com\tecnoservicio\controller\MainController.class
+com\tecnoservicio\service\ReporteService.class
+com\tecnoservicio\service\MantenimientoService$Filtro.class
+com\tecnoservicio\model\Orden.class
+com\tecnoservicio\service\MantenimientoService.class
+com\tecnoservicio\controller\TecnicoController.class
+com\tecnoservicio\service\Validacion.class
+com\tecnoservicio\repository\Repository.class
+com\tecnoservicio\controller\Ui.class
+com\tecnoservicio\controller\OrdenController.class

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tecnoservicio.controller.MainController">
+ <left><VBox prefWidth="214" spacing="10" styleClass="sidebar">
+  <Label text="TecnoServicio" styleClass="brand"/><Label text="GESTIÓN DE MANTENIMIENTO" styleClass="brand-caption"/>
+  <Region prefHeight="24"/>
+  <Button fx:id="btnEquipos" text="Equipos" onAction="#equipos" styleClass="nav-button" maxWidth="Infinity"/>
+  <Button fx:id="btnTecnicos" text="Técnicos" onAction="#tecnicos" styleClass="nav-button" maxWidth="Infinity"/>
+  <Button fx:id="btnOrdenes" text="Órdenes" onAction="#ordenes" styleClass="nav-button" maxWidth="Infinity"/>
+  <Button fx:id="btnReportes" text="Reportes" onAction="#reportes" styleClass="nav-button" maxWidth="Infinity"/>
+  <Region VBox.vgrow="ALWAYS"/><Label text="JavaFX / Hibernate ORM" styleClass="brand-caption"/>
+ </VBox></left>
+ <center><StackPane fx:id="content" styleClass="workspace"/></center>
+</BorderPane>

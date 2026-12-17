@@ -1,0 +1,82 @@
+BEGIN;
+INSERT INTO mantenimiento.equipos (codigo_inventario,descripcion,marca,modelo,ubicacion) VALUES
+ ('EQ-001', 'PC de escritorio', 'Dell', 'OptiPlex 7090', 'Administración'),
+ ('EQ-002', 'Laptop', 'HP', 'ProBook 450', 'Ventas'),
+ ('EQ-003', 'Impresora', 'Epson', 'L3250', 'Recepción'),
+ ('EQ-004', 'Servidor', 'Dell', 'PowerEdge T350', 'Centro de datos'),
+ ('EQ-005', 'Switch de red', 'Cisco', 'CBS350', 'Centro de datos'),
+ ('EQ-006', 'Laptop', 'Lenovo', 'ThinkPad E14', 'Contabilidad'),
+ ('EQ-007', 'PC de escritorio', 'HP', 'EliteDesk 800', 'Contabilidad'),
+ ('EQ-008', 'Impresora láser', 'Brother', 'HL-L2350DW', 'Ventas'),
+ ('EQ-009', 'Router', 'MikroTik', 'hEX S', 'Soporte'),
+ ('EQ-010', 'Monitor', 'Samsung', 'S24R350', 'Almacén');
+
+INSERT INTO mantenimiento.tecnicos (codigo_tecnico,nombre,especialidad,telefono) VALUES
+ ('TEC-001', 'Carlos Ruiz', 'Hardware', '81000001'),
+ ('TEC-002', 'Ana López', 'Software', '81000002'),
+ ('TEC-003', 'Luis Pérez', 'Impresoras', '81000003'),
+ ('TEC-004', 'María Gómez', 'Redes', '81000004'),
+ ('TEC-005', 'José Martínez', 'Servidores', '81000005'),
+ ('TEC-006', 'Daniela Rivas', 'Hardware', '81000006'),
+ ('TEC-007', 'Miguel Torres', 'Software', '81000007'),
+ ('TEC-008', 'Sofía Castro', 'Redes', '81000008'),
+ ('TEC-009', 'Andrés Morales', 'Impresoras', '81000009'),
+ ('TEC-010', 'Valeria García', 'Hardware', '81000010');
+
+INSERT INTO mantenimiento.ordenes_mantenimiento (numero_orden,id_equipo,id_tecnico,fecha_solicitud,tipo_mantenimiento,descripcion_problema,estado,costo_estimado,fecha_finalizacion,costo_definitivo)
+SELECT v.numero, e.id_equipo, t.id_tecnico, v.solicitud::date, v.tipo, v.problema, v.estado, v.estimado, v.finalizacion::date, v.definitivo
+FROM (VALUES
+ ('OM-001', 'EQ-001', 'TEC-006', '2026-10-01', 'Correctivo', 'Error de funcionamiento reportado por el usuario', 'En proceso', 487, NULL, NULL),
+ ('OM-002', 'EQ-002', 'TEC-002', '2026-10-02', 'Correctivo', 'Diagnóstico por pérdida de rendimiento', 'Finalizada', 624, '2026-10-05', 624),
+ ('OM-003', 'EQ-003', 'TEC-007', '2026-10-03', 'Preventivo', 'Limpieza interna y revisión de conexiones', 'Finalizada', 761, '2026-10-07', 796),
+ ('OM-004', 'EQ-004', 'TEC-003', '2026-10-05', 'Preventivo', 'Comprobación de funcionamiento y mantenimiento general', 'Finalizada', 898, '2026-10-06', 968),
+ ('OM-005', 'EQ-005', 'TEC-008', '2026-10-06', 'Preventivo', 'Revisión de rendimiento y ajustes preventivos', 'Finalizada', 1035, '2026-10-08', 965),
+ ('OM-006', 'EQ-006', 'TEC-004', '2026-10-08', 'Correctivo', 'Diagnóstico por pérdida de rendimiento', 'Pendiente', 1172, NULL, NULL),
+ ('OM-007', 'EQ-007', 'TEC-009', '2026-10-09', 'Preventivo', 'Comprobación de funcionamiento y mantenimiento general', 'En proceso', 1309, NULL, NULL),
+ ('OM-008', 'EQ-008', 'TEC-005', '2026-10-11', 'Preventivo', 'Revisión de rendimiento y ajustes preventivos', 'Finalizada', 1446, '2026-10-12', 1481),
+ ('OM-009', 'EQ-009', 'TEC-001', '2026-10-12', 'Preventivo', 'Limpieza interna y revisión de conexiones', 'En proceso', 1583, NULL, NULL),
+ ('OM-010', 'EQ-001', 'TEC-006', '2026-10-14', 'Preventivo', 'Comprobación de funcionamiento y mantenimiento general', 'Finalizada', 1720, '2026-10-17', 1650),
+ ('OM-011', 'EQ-002', 'TEC-002', '2026-10-15', 'Correctivo', 'Revisión y corrección de fallo de operación', 'En proceso', 1857, NULL, NULL),
+ ('OM-012', 'EQ-003', 'TEC-007', '2026-10-17', 'Preventivo', 'Limpieza interna y revisión de conexiones', 'Finalizada', 1994, '2026-10-18', 1994),
+ ('OM-013', 'EQ-004', 'TEC-003', '2026-10-18', 'Correctivo', 'Error de funcionamiento reportado por el usuario', 'Finalizada', 481, '2026-10-20', 516),
+ ('OM-014', 'EQ-005', 'TEC-008', '2026-10-20', 'Correctivo', 'Diagnóstico por pérdida de rendimiento', 'Finalizada', 618, '2026-10-23', 688),
+ ('OM-015', 'EQ-006', 'TEC-004', '2026-10-21', 'Preventivo', 'Limpieza interna y revisión de conexiones', 'Pendiente', 755, NULL, NULL),
+ ('OM-016', 'EQ-007', 'TEC-009', '2026-10-23', 'Correctivo', 'Falla intermitente durante el uso', 'Pendiente', 892, NULL, NULL),
+ ('OM-017', 'EQ-008', 'TEC-005', '2026-10-24', 'Correctivo', 'Error de funcionamiento reportado por el usuario', 'Finalizada', 1029, '2026-10-26', 1029),
+ ('OM-018', 'EQ-009', 'TEC-001', '2026-10-26', 'Preventivo', 'Limpieza interna y revisión de conexiones', 'Finalizada', 1166, '2026-10-29', 1201),
+ ('OM-019', 'EQ-001', 'TEC-006', '2026-10-27', 'Correctivo', 'Revisión y corrección de fallo de operación', 'En proceso', 1303, NULL, NULL),
+ ('OM-020', 'EQ-002', 'TEC-002', '2026-10-29', 'Correctivo', 'Falla intermitente durante el uso', 'Finalizada', 1440, '2026-10-30', 1370),
+ ('OM-021', 'EQ-003', 'TEC-007', '2026-10-30', 'Correctivo', 'Error de funcionamiento reportado por el usuario', 'Pendiente', 1577, NULL, NULL),
+ ('OM-022', 'EQ-004', 'TEC-003', '2026-11-01', 'Correctivo', 'Diagnóstico por pérdida de rendimiento', 'Finalizada', 1714, '2026-11-04', 1714),
+ ('OM-023', 'EQ-005', 'TEC-008', '2026-11-02', 'Correctivo', 'Revisión y corrección de fallo de operación', 'En proceso', 1851, NULL, NULL),
+ ('OM-024', 'EQ-006', 'TEC-004', '2026-11-04', 'Correctivo', 'Falla intermitente durante el uso', 'Cancelada', 1988, NULL, NULL),
+ ('OM-025', 'EQ-007', 'TEC-009', '2026-11-05', 'Correctivo', 'Error de funcionamiento reportado por el usuario', 'Pendiente', 475, NULL, NULL),
+ ('OM-026', 'EQ-008', 'TEC-005', '2026-11-07', 'Correctivo', 'Diagnóstico por pérdida de rendimiento', 'En proceso', 612, NULL, NULL),
+ ('OM-027', 'EQ-009', 'TEC-001', '2026-11-08', 'Preventivo', 'Limpieza interna y revisión de conexiones', 'En proceso', 749, NULL, NULL),
+ ('OM-028', 'EQ-001', 'TEC-006', '2026-11-10', 'Correctivo', 'Falla intermitente durante el uso', 'Finalizada', 886, '2026-11-11', 921),
+ ('OM-029', 'EQ-002', 'TEC-002', '2026-11-11', 'Correctivo', 'Error de funcionamiento reportado por el usuario', 'Finalizada', 1023, '2026-11-13', 1093),
+ ('OM-030', 'EQ-003', 'TEC-007', '2026-11-13', 'Correctivo', 'Diagnóstico por pérdida de rendimiento', 'Pendiente', 1160, NULL, NULL),
+ ('OM-031', 'EQ-004', 'TEC-003', '2026-11-14', 'Preventivo', 'Comprobación de funcionamiento y mantenimiento general', 'Pendiente', 1297, NULL, NULL),
+ ('OM-032', 'EQ-005', 'TEC-008', '2026-11-16', 'Correctivo', 'Falla intermitente durante el uso', 'En proceso', 1434, NULL, NULL),
+ ('OM-033', 'EQ-006', 'TEC-004', '2026-11-17', 'Preventivo', 'Limpieza interna y revisión de conexiones', 'En proceso', 1571, NULL, NULL),
+ ('OM-034', 'EQ-007', 'TEC-009', '2026-11-19', 'Correctivo', 'Diagnóstico por pérdida de rendimiento', 'Pendiente', 1708, NULL, NULL),
+ ('OM-035', 'EQ-008', 'TEC-005', '2026-11-20', 'Correctivo', 'Revisión y corrección de fallo de operación', 'Finalizada', 1845, '2026-11-24', 1775),
+ ('OM-036', 'EQ-009', 'TEC-001', '2026-11-22', 'Correctivo', 'Falla intermitente durante el uso', 'Cancelada', 1982, NULL, NULL),
+ ('OM-037', 'EQ-001', 'TEC-006', '2026-11-23', 'Preventivo', 'Comprobación de funcionamiento y mantenimiento general', 'Cancelada', 469, NULL, NULL),
+ ('OM-038', 'EQ-002', 'TEC-002', '2026-11-25', 'Preventivo', 'Revisión de rendimiento y ajustes preventivos', 'Finalizada', 606, '2026-11-28', 641),
+ ('OM-039', 'EQ-003', 'TEC-007', '2026-11-26', 'Preventivo', 'Limpieza interna y revisión de conexiones', 'En proceso', 743, NULL, NULL),
+ ('OM-040', 'EQ-004', 'TEC-003', '2026-11-28', 'Preventivo', 'Comprobación de funcionamiento y mantenimiento general', 'Pendiente', 880, NULL, NULL),
+ ('OM-041', 'EQ-005', 'TEC-008', '2026-11-29', 'Correctivo', 'Error de funcionamiento reportado por el usuario', 'Finalizada', 1017, '2026-12-01', 982),
+ ('OM-042', 'EQ-006', 'TEC-004', '2026-12-01', 'Correctivo', 'Diagnóstico por pérdida de rendimiento', 'En proceso', 1154, NULL, NULL),
+ ('OM-043', 'EQ-007', 'TEC-009', '2026-12-02', 'Correctivo', 'Revisión y corrección de fallo de operación', 'Finalizada', 1291, '2026-12-06', 1326),
+ ('OM-044', 'EQ-008', 'TEC-005', '2026-12-04', 'Correctivo', 'Falla intermitente durante el uso', 'Finalizada', 1428, '2026-12-05', 1498),
+ ('OM-045', 'EQ-009', 'TEC-001', '2026-12-05', 'Preventivo', 'Limpieza interna y revisión de conexiones', 'Finalizada', 1565, '2026-12-07', 1495),
+ ('OM-046', 'EQ-001', 'TEC-006', '2026-12-07', 'Correctivo', 'Diagnóstico por pérdida de rendimiento', 'Finalizada', 1702, '2026-12-10', 1667),
+ ('OM-047', 'EQ-002', 'TEC-002', '2026-12-08', 'Preventivo', 'Revisión de rendimiento y ajustes preventivos', 'Finalizada', 1839, '2026-12-12', 1839),
+ ('OM-048', 'EQ-003', 'TEC-007', '2026-12-10', 'Correctivo', 'Falla intermitente durante el uso', 'Finalizada', 1976, '2026-12-11', 2011),
+ ('OM-049', 'EQ-004', 'TEC-003', '2026-12-11', 'Preventivo', 'Comprobación de funcionamiento y mantenimiento general', 'Finalizada', 463, '2026-12-13', 533),
+ ('OM-050', 'EQ-005', 'TEC-008', '2026-12-13', 'Correctivo', 'Diagnóstico por pérdida de rendimiento', 'Pendiente', 600, NULL, NULL)
+) AS v(numero,equipo,tecnico,solicitud,tipo,problema,estado,estimado,finalizacion,definitivo)
+JOIN mantenimiento.equipos e ON e.codigo_inventario=v.equipo
+JOIN mantenimiento.tecnicos t ON t.codigo_tecnico=v.tecnico;
+COMMIT;
